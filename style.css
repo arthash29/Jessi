@@ -1,0 +1,190 @@
+:root {
+    color-scheme: only light;
+  --font-title:   'Inter', system-ui, sans-serif;            /* "Dibuka Ya Pung" */
+  --font-heading: 'JetBrains Mono', ui-monospace, monospace; /* "HII JESI!" */
+  --font-body:    'Inter', system-ui, sans-serif;            /* isi surat */
+
+  --yellow: #ffe14d;
+  --ink: #111;
+  --seal: #7b1e1e;
+  --blue: #1a8cff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #1b1b1b;
+  font-family: var(--font-body);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.phone {
+  position: relative;
+  width: min(100vw, 430px);
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #fff;
+}
+.screen { position: absolute; inset: 0; }
+
+/* ====== HALAMAN 1: COVER ====== */
+.cover {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: #dfe9f5 url('bg-awan.png') center / cover no-repeat;
+  /* Figma: Move out, arah kiri, Ease in and out, 300ms */
+  transition: transform 300ms cubic-bezier(.42, 0, .58, 1);
+}
+.cover[hidden] { display: none; }
+.cover.open { transform: translateX(-100%); }
+
+.cover-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  padding: 0 24px;
+  margin-top: -4vh;
+}
+
+.cover-title span {
+  display: inline-block;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: clamp(24px, 7.4vw, 30px);
+  line-height: 1.2;
+  background: var(--yellow);
+  padding: 6px 20px;
+}
+.envelope {
+  position: relative;
+  width: 67%;
+  aspect-ratio: 1.59 / 1;
+  background: url('amplop.png') center / 100% 100% no-repeat;
+}
+.env-photo {
+  position: absolute;
+  left: -28%;
+  bottom: -15%;
+  width: 41%;
+  height: auto;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .25));
+  pointer-events: none;
+}
+.seal {
+  position: absolute;
+  left: 49.6%;
+  top: 68%;
+  width: 16%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, #b13a3a, var(--seal) 60%, #4d1010);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .35);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.seal span {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .28);
+}
+.seal:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+@keyframes pulse {
+  0%   { box-shadow: 0 2px 5px rgba(0,0,0,.35), 0 0 0 0 rgba(123,30,30,.5); }
+  70%  { box-shadow: 0 2px 5px rgba(0,0,0,.35), 0 0 0 14px rgba(123,30,30,0); }
+  100% { box-shadow: 0 2px 5px rgba(0,0,0,.35), 0 0 0 0 rgba(123,30,30,0); }
+}
+
+/* ====== HALAMAN 2: SURAT ====== */
+.letter {
+  z-index: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #f4efe6 url('bg-awan.png') center / cover;
+}
+.letter-inner {
+  padding: 14px 12px 32px;
+  font-size: clamp(11.5px, 3.2vw, 13.5px);
+  line-height: 1.28;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+.letter-inner::after { content: ""; display: block; clear: both; }
+.letter p { margin-bottom: 10px; }
+
+.hello {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(24px, 7.2vw, 30px);
+  line-height: 1.1;
+  letter-spacing: .02em;
+  background: var(--yellow);
+  padding: 4px 10px;
+  margin-bottom: 8px;
+}
+.heart { margin-left: 2px; }
+
+.round {
+  float: right;
+  width: 22%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  margin: 0 0 6px 8px;
+}
+
+.cut {
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .2));
+}
+.cut-l { float: left;  width: 17%; margin: 2px 8px 2px 0; }
+.cut-r { float: right; width: 20%; margin: 2px 0 2px 8px; }
+
+.indent { margin-left: 5%; }
+
+.ul {
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+.row {
+  display: flex;
+  gap: 4px;
+  clear: both;
+  margin: 6px 0 10px;
+}
+.row img {
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.closing { text-transform: none; }
+.sign { text-align: right; font-weight: 600; }
+
+/* Gambar yang belum ada (belum di-export dari Figma) jadi kotak putus-putus */
+img.missing {
+  background: rgba(0, 0, 0, .06);
+  outline: 1px dashed rgba(0, 0, 0, .35);
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover { transition-duration: 1ms; }
+  .seal { animation: none; }
+}
